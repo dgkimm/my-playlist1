@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최애 플리 소개</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 배경*/
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #39f114, #FF1493);
+            font-family: sans-serif;
+            color: white;
+        }
+
+        /*유리효과 */
+
+        .container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.4),
+                    transparent);
+
+            transform: skewX(-25deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -75%;
+            }
+
+            100% {
+                left: 125%;
+            }
+        }
+
+        /*글래스 카드 */
+        .container {
+            width: 420px;
+            padding: 30px;
+            border-radius: 0px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /*타이포그래피*/
+        .artist-name {
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        /* 섹션*/
+        section {
+            margin: 25px 0;
+        }
+
+        /*가사 박스*/
+        .lyrics-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .highlight {
+            display: inline-block;
+            background: rgb(255, 255, 255);
+            color: #39F114;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px 0;
+        }
+
+        /* 리스트 */
+        #charm-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        #charm-list li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        #charm-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+        }
+
+        /*테이블 */
+        #track-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td,
+        th {
+            padding: 10px;
+        }
+
+        tr:nth-child(4) {
+            background: rgba(2, 238, 2, 0.15);
+            border-radius: 10px;
+        }
+
+        /*버튼*/
+        .listen-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #39F114;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .listen-btn:hover {
+            background: #39F114;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header id="album-header">
+            <p class="artist-name">프론트엔드 02조</p>
+            <h1>프론트엔드 02조 플레이리스트</h1>
+            <p class="subtitle">다채로운 장르로 가득 찬 플레이리스트</p>
+        </header>
+
+        <section class="lyrics-section">
+            <h2>주요 파트 가사</h2>
+            <div class="lyrics-box">
+                <p>전시되지 않을</p>
+                <p>거론도 되지 않을</p>
+                <p>호명조차 되지 않을</p>
+                <p class="highlight">마음아 이 노랜 너희 거야</p>
+                <p>전시되지 않을</p>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2>주요 포인트</h2>
+            <ul id="charm-list">
+                <li>라이브에서의 실력</li>
+                <li>진솔하고 깊이 있는 가사</li>
+                <li>개성 강한 음악 스타일</li>
+            </ul>
+        </section>
+
+        <section class="track-section">
+            <h2>다음 플레이리스트</h2>
+            <table id="track-table">
+                <tbody>
+                    <tr>
+                        <th>01</th>
+                        <th>Fly-day chinatown</th>
+                        <th>3:28</th>
+                    </tr>
+                    <tr>
+                        <td>02</td>
+                        <td>lov3</td>
+                        <td>3:56</td>
+                    </tr>
+                    <tr>
+                        <td>03</td>
+                        <td>cruel summer</td>
+                        <td>2:58</td>
+                    </tr>
+                    <tr>
+                        <td>04</td>
+                        <td>들키고 싶은 마음에게</td>
+                        <td>6:16</td>
+                    </tr>
+                    <tr>
+                        <td>05</td>
+                        <td>plastic bag</td>
+                        <td>3:19</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer id="album-footer">
+            <button class="listen-btn">전곡 재생하러 가기</button>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
